@@ -54,7 +54,7 @@ Preisblitz ist ein kostenloses Open-Source-Werkzeug für Handwerker, Umzugs- und
 1. Diesen Ordner herunterladen (grüner Button **Code** → **Download ZIP**) und entpacken.
 2. `index.html` im Browser öffnen. Fertig.
 
-Oder direkt die **Live-Demo** öffnen: https://techgier-collab.github.io/angebotsrechner/
+Oder direkt die **Live-Demo** öffnen: https://techgier-collab.github.io/preisblitz/
 
 ## Technik
 

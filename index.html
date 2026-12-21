@@ -460,7 +460,7 @@ nav .cnt{background:#e5262a;color:#fff;border-radius:99px;font-size:11px;padding
 <div class="quick"><button data-q="ki">KI-Vorschlag</button><button data-q="Ist mein Preis realistisch?">Preis realistisch?</button><button data-q="Was habe ich vergessen einzurechnen?">Was fehlt noch?</button></div>
 <form id="cf"><input type="text" id="cin" placeholder="Frage stellen …" aria-label="Frage an die KI"><button class="pri">Senden</button></form>
 </div>
-<footer class="wrap foot"><button data-legal="imp">Impressum</button><button data-legal="ds">Datenschutz</button><span>Open Source unter MIT-Lizenz · <a href="https://github.com/techgier-collab/angebotsrechner" target="_blank" rel="noopener">Code auf GitHub</a></span></footer>
+<footer class="wrap foot"><button data-legal="imp">Impressum</button><button data-legal="ds">Datenschutz</button><span>Open Source unter MIT-Lizenz · <a href="https://github.com/techgier-collab/preisblitz" target="_blank" rel="noopener">Code auf GitHub</a></span></footer>
 <div id="bk" class="pw hide" role="dialog" aria-modal="true" aria-label="Datensicherung"><div class="pwin" style="max-width:620px"><button class="x" data-close="bk" aria-label="Schließen">×</button>
 <h2>Datensicherung</h2><p class="lead">In der Beta liegen alle Daten nur in diesem Browser. Lade regelmäßig eine Sicherung herunter. Damit kannst du alles auf einem anderen Gerät oder nach dem Löschen des Browsers wiederherstellen.</p>
 <div class="col"><button class="pri" id="bkDl">Sicherung herunterladen</button><label class="shot" for="bkIn" style="justify-content:center;background:var(--card);color:var(--ink);border:1px solid var(--line)">Sicherung wiederherstellen</label><input type="file" id="bkIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></div>
@@ -722,7 +722,7 @@ function i18Walk(root){if(!root)return;i18Busy=true;try{
 function setLang(l){S.lang=LANGS.includes(l)?l:'de';document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';if($('lang'))$('lang').value=S.lang;i18Walk(document.body);persist()}
 new MutationObserver(ms=>{if(i18Busy||(S.lang||'de')=='de')return;for(const m of ms){if(m.type=='characterData')i18Walk(m.target);else m.addedNodes.forEach(i18Walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
-const LIVE='https://techgier-collab.github.io/angebotsrechner/';
+const LIVE='https://techgier-collab.github.io/preisblitz/';
 const TPLD={angebot:['Angebots-Link','Hallo {kunde}, hier ist Ihr Angebot {nr} von {firma}: {link} Sie können es dort ansehen und direkt annehmen. Viele Grüße, {firma}'],
  nach:['Nachfassen','Hallo {kunde}, haben Sie unser Angebot für {leistung} in {ort} erhalten? Der Preisrahmen liegt bei {preis}. Gern beantworte ich Ihre Fragen oder wir vereinbaren einen Termin. Viele Grüße, {firma}'],
  termin:['Terminbestätigung','Hallo {kunde}, hiermit bestätigen wir Ihren Termin für {leistung} am {termin}. Bei Fragen erreichen Sie uns jederzeit. Viele Grüße, {firma}'],
