@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Angebotsrechner</title>
-<meta name="claude:search" content="Ein Angebotsrechner für Umzugs-, Entrümpelungs- und Handwerksfirmen. Man wählt Leistung und Bundesland, misst Räume per Foto mit KI-Schätzung, stellt Kartons und Möbel über Zahlenräder ein und bekommt einen Preisrahmen mit KI-Paketvorschlägen und ein PDF-Angebot. Mit Inventarliste pro Raum, Wunschtermin mit Zuschlägen, digitaler Unterschrift, WhatsApp-Teilen, gespeicherten Angeboten und Checkliste. Mit Einsatzplanung (Helfer, Stunden, LKW), Wertanrechnung, Auftragszetteln, Tagesroute, Fuhrpark und Nachkalkulation. Beta-Version mit Datensicherung, installierbarer App, Einführung, Vorher-Nachher-Fotos und E-Rechnung (XRechnung). Für Firmen gibt es drei Abo-Pakete mit Gratis-Test, eigenes Logo, eigene Preisliste, Rechnungen als PDF und eine Kundenliste. Pflichtfelder werden rot markiert, wenn sie fehlen. Es gibt eine Ansicht für Kunden und eine für Unternehmen mit Firmen-Verifizierung per Dokumenten-Upload und Gewinn-Rechner. Kostenvoranschlag-Tool, Preiskalkulator, Umzugsrechner mit KI-Chat.">
+<title>Preisblitz – Preis-Angebot in 30 Sekunden</title>
+<meta name="claude:search" content="Preisblitz, ein Angebotsrechner für Umzugs-, Entrümpelungs- und Handwerksfirmen. Man wählt Leistung und Bundesland, misst Räume per Foto mit KI-Schätzung, stellt Kartons und Möbel über Zahlenräder ein und bekommt einen Preisrahmen mit KI-Paketvorschlägen und ein PDF-Angebot. Mit Inventarliste pro Raum, Wunschtermin mit Zuschlägen, digitaler Unterschrift, WhatsApp-Teilen, gespeicherten Angeboten und Checkliste. Mit Einsatzplanung (Helfer, Stunden, LKW), Wertanrechnung, Auftragszetteln, Tagesroute, Fuhrpark und Nachkalkulation. Beta-Version mit Datensicherung, installierbarer App, Einführung, Vorher-Nachher-Fotos und E-Rechnung (XRechnung). Für Firmen gibt es drei Abo-Pakete mit Gratis-Test, eigenes Logo, eigene Preisliste, Rechnungen als PDF und eine Kundenliste. Pflichtfelder werden rot markiert, wenn sie fehlen. Es gibt eine Ansicht für Kunden und eine für Unternehmen mit Firmen-Verifizierung per Dokumenten-Upload und Gewinn-Rechner. Kostenvoranschlag-Tool, Preiskalkulator, Umzugsrechner mit KI-Chat.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff4a1c"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" href="icons/icon-192.png">
 <style>
 @font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
@@ -53,7 +53,7 @@ nav button span{display:inline-grid;place-items:center;width:26px;height:26px;bo
 nav button.on span{background:var(--acc);color:#fff;border-color:var(--acc)}
 nav button.done span{background:#111;color:#fff;border-color:#111}
 </style>
-<header><div class="wrap"><div><h1>Angebotsrechner</h1><p>Raum scannen, Details eindrehen, Preis-Angebot herunterladen.</p></div><div class="est"><div class="role" id="role"></div><div class="estcard"><small><i></i>Aktuelle Schätzung · live</small><b id="est">–</b></div></div></div></header>
+<header><div class="wrap"><div><h1>Preisblitz</h1><p>Raum scannen, Details eindrehen, Preis-Angebot herunterladen.</p></div><div class="est"><div class="role" id="role"></div><div class="estcard"><small><i></i>Aktuelle Schätzung · live</small><b id="est">–</b></div></div></div></header>
 <div class="beta"><div class="wrap"><span><b>Beta-Version:</b> alles kostenlos. Deine Daten bleiben nur auf diesem Gerät. <span id="bkInfo"></span></span><button data-bk="1">Datensicherung</button><button id="instBtn" class="hide">App installieren</button><button data-intro="1">Kurze Einführung</button><select id="lang" aria-label="Sprache"><option value="de">Deutsch</option><option value="en">English</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="pl">Polski</option></select></div></div>
 <div class="flb hide" id="flb"></div>
 <div class="wrap"><nav id="nav"></nav></div>
@@ -650,8 +650,8 @@ const I18={
 'Annehmen und per WhatsApp bestätigen':['Accept and confirm via WhatsApp','Kabul et ve WhatsApp ile onayla','اقبل وأكّد عبر واتساب','Przyjmij i potwierdź przez WhatsApp'],
 'Per E-Mail antworten':['Reply by email','E-posta ile yanıtla','الرد عبر البريد الإلكتروني','Odpowiedz e-mailem'],
 'Selbst einen Preis berechnen':['Calculate your own price','Kendi fiyatını hesapla','احسب سعرك بنفسك','Oblicz własną cenę'],
-'Erstellt mit dem Angebotsrechner':['Made with Angebotsrechner','Angebotsrechner ile oluşturuldu','أُنشئ باستخدام Angebotsrechner','Utworzono w Angebotsrechner'],
-'Erstellt mit dem Angebotsrechner ·':['Made with Angebotsrechner ·','Angebotsrechner ile oluşturuldu ·','أُنشئ باستخدام Angebotsrechner ·','Utworzono w Angebotsrechner ·'],
+'Erstellt mit Preisblitz':['Made with Preisblitz','Preisblitz ile oluşturuldu','أُنشئ باستخدام Preisblitz','Utworzono w Preisblitz'],
+'Erstellt mit Preisblitz ·':['Made with Preisblitz ·','Preisblitz ile oluşturuldu ·','أُنشئ باستخدام Preisblitz ·','Utworzono w Preisblitz ·'],
 'Schließen':['Close','Kapat','إغلاق','Zamknij'],
 'Bitte Ihren Namen eingeben':['Please enter your name','Lütfen adınızı girin','يرجى إدخال اسمك','Podaj imię i nazwisko'],
 'Bitte bestätigen, dass Sie das Angebot annehmen':['Please confirm that you accept the quote','Lütfen teklifi kabul ettiğinizi onaylayın','يرجى تأكيد قبولك للعرض','Potwierdź, że przyjmujesz ofertę'],
@@ -755,7 +755,7 @@ const matPrice=k=>{const m=MAT.find(x=>x[0]==k);return ownPL()&&S.pl['m_'+k]!=nu
 function matLines(){return MAT.filter(([k])=>(S.mat?.[k]||0)>0).map(([k,t])=>['Material: '+t+' ×'+S.mat[k],S.mat[k]*matPrice(k)])}
 function genRooms(z){const n=z+1,fill=S.svc=='messi'?100:S.svc=='umzug'?60:50,r=[];for(let i=1;i<=z+1;i++)r.push({name:i<=z?(z==1?'Zimmer':'Zimmer '+i):'Küche & Bad',l:i<=z?4.5:4,b:i<=z?3.5:3,h:2.5,fill,inv:{}});return r}
 function quickOver(){const q=S.q||{z:1,e:1,lift:false},z=q.z+1;return{rooms:genRooms(z),w:{...S.w,etage:q.e,kartons:z*10,moebel:z*3},lift:q.lift,mode:'calc',datum:'',mat:{}}}
-const IMPRESSUM={name:'Imad Hamdi',adresse:'Landstr. 132, 45968 Gladbeck',telefon:'02043 7007165',email:'Sh24.entr@gmail.com',ustid:''};
+const IMPRESSUM={name:'Imad Hamdi',adresse:'Landstr. 132, 45968 Gladbeck',telefon:'02043 7007165',email:'preisblitz1@gmail.com',ustid:''};
 const LSS='angebotsrechner_stand';
 const fill=(v,t)=>v?esc(v):`<span class="fill-in">${t} (bitte ausfüllen)</span>`;
 const INTRO=[['bilder/scan.jpg','Raum scannen','Foto vom Raum machen oder Maße eintippen. Die Inventarliste zählt Sofa, Schrank und Kartons mit.'],['bilder/hero.jpg','Details eindrehen','Kartons, Möbel, Etage und Termin einstellen. Der Preis rechnet live mit, passend zu deinem Bundesland.'],['bilder/angebot.jpg','Angebot raus','PDF herunterladen, per WhatsApp schicken oder direkt unterschreiben lassen. Tipp: Auf dem Handy über „Zum Startbildschirm“ als App speichern.']];
@@ -905,7 +905,7 @@ function pkRender(){
 }
 function paper(u){
   const land=(LAND.find(x=>x[0]==S.land)||LAND[0])[1];
-  const B=brand();$('paper').innerHTML=`<div class="ph" style="background:${esc(B.c)};display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${S.role=='firma'?esc(S.firma||'Ihre Firma'):'Angebotsrechner'}</span>${B.l?`<img src="${esc(B.l)}" alt="Logo" style="height:44px;max-width:150px;object-fit:contain;background:#fff;border-radius:6px;padding:3px">`:''}</div>${S.role=='firma'&&(S.prof.adr||S.prof.tel)?`<p style="font-size:13px;color:#666;margin:-12px 0 14px">${esc([S.prof.adr,S.prof.tel,S.prof.mail].filter(Boolean).join(' · '))}</p>`:''}<h2 style="font-size:30px">${S.role=='firma'?'Kostenvoranschlag':'Unverbindliche Preisschätzung'}</h2>${S.role=='firma'&&has('nummer')?`<p style="font-size:13px;color:#555;margin:6px 0 0">Angebot ${esc(S.curAn||anFmt(S.anNr))} · gültig bis ${gueltig()}</p>`:''}<div class="meta" style="margin-top:10px"><span>Kunde: ${esc(S.kunde||'–')}</span><span>Ort: ${esc(S.ort||'–')}</span><span>Datum: ${new Date().toLocaleDateString('de-DE')}</span><span>Leistung: ${SV[S.svc][0]}</span><span>Bundesland: ${esc(land)}</span><span>Räume: ${S.rooms.length}</span>${S.datum?`<span>Wunschtermin: ${fmtD(S.datum)}, ${esc(S.zeit)}</span>`:''}${S.mode=='pk'&&S.pks?`<span>Paket: ${esc(S.pks[S.pk].name)}</span>`:''}</div><table>${u.pos.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${eur(v)}</td></tr>`).join('')}</table><div style="color:#555;font-size:14px">Voraussichtlicher Preis</div><div class="tot">${rtxt(u.r)}</div><p style="font-size:14px;color:#333;margin:8px 0 0">Anzahlung bei Auftrag (20 %): <b>${eur(u.r[0]*.2)}</b></p>${S.signed?`<div class="signed"><img src="${esc(S.signed.img)}" alt="Unterschrift"><b>Angenommen von ${esc(S.signed.name)}</b> am ${esc(S.signed.date)}</div>`:''}<p style="font-size:13px;color:#777;margin-top:16px">Unverbindliche Schätzung. Der Endpreis wird nach Besichtigung festgelegt.</p>`;
+  const B=brand();$('paper').innerHTML=`<div class="ph" style="background:${esc(B.c)};display:flex;justify-content:space-between;align-items:center;gap:12px"><span>${S.role=='firma'?esc(S.firma||'Ihre Firma'):'Preisblitz'}</span>${B.l?`<img src="${esc(B.l)}" alt="Logo" style="height:44px;max-width:150px;object-fit:contain;background:#fff;border-radius:6px;padding:3px">`:''}</div>${S.role=='firma'&&(S.prof.adr||S.prof.tel)?`<p style="font-size:13px;color:#666;margin:-12px 0 14px">${esc([S.prof.adr,S.prof.tel,S.prof.mail].filter(Boolean).join(' · '))}</p>`:''}<h2 style="font-size:30px">${S.role=='firma'?'Kostenvoranschlag':'Unverbindliche Preisschätzung'}</h2>${S.role=='firma'&&has('nummer')?`<p style="font-size:13px;color:#555;margin:6px 0 0">Angebot ${esc(S.curAn||anFmt(S.anNr))} · gültig bis ${gueltig()}</p>`:''}<div class="meta" style="margin-top:10px"><span>Kunde: ${esc(S.kunde||'–')}</span><span>Ort: ${esc(S.ort||'–')}</span><span>Datum: ${new Date().toLocaleDateString('de-DE')}</span><span>Leistung: ${SV[S.svc][0]}</span><span>Bundesland: ${esc(land)}</span><span>Räume: ${S.rooms.length}</span>${S.datum?`<span>Wunschtermin: ${fmtD(S.datum)}, ${esc(S.zeit)}</span>`:''}${S.mode=='pk'&&S.pks?`<span>Paket: ${esc(S.pks[S.pk].name)}</span>`:''}</div><table>${u.pos.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${eur(v)}</td></tr>`).join('')}</table><div style="color:#555;font-size:14px">Voraussichtlicher Preis</div><div class="tot">${rtxt(u.r)}</div><p style="font-size:14px;color:#333;margin:8px 0 0">Anzahlung bei Auftrag (20 %): <b>${eur(u.r[0]*.2)}</b></p>${S.signed?`<div class="signed"><img src="${esc(S.signed.img)}" alt="Unterschrift"><b>Angenommen von ${esc(S.signed.name)}</b> am ${esc(S.signed.date)}</div>`:''}<p style="font-size:13px;color:#777;margin-top:16px">Unverbindliche Schätzung. Der Endpreis wird nach Besichtigung festgelegt.</p>`;
 }
 let saveT;function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{const st=JSON.parse(JSON.stringify(S));st.rooms.forEach(r=>delete r.photo);localStorage.setItem(LSS,JSON.stringify(st))}catch(e){}},400)}
 function update(){einRender();persist();qpPrice();const u=cur(),nt=rtxt(u.r),E=$('est');if(E.textContent!==nt){E.textContent=nt;E.classList.remove('flash');void E.offsetWidth;E.classList.add('flash')}priceRender(u);paper(u);
@@ -917,7 +917,7 @@ function update(){einRender();persist();qpPrice();const u=cur(),nt=rtxt(u.r),E=$
   flbRender();
   $('signState').textContent=S.signed?'✓ Angenommen von '+S.signed.name+' am '+S.signed.date:'';
   if($('mgCost')){$('mgCost').textContent=eur(u.cost);$('mgPct').textContent=S.marge+' %';$('mgGain').textContent='ca. '+eur(u.tot-u.cost)}try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
-function shareText(u){return `${S.role=='firma'?'Kostenvoranschlag'+(S.firma?' von '+S.firma:''):'Preisschätzung (Angebotsrechner)'}
+function shareText(u){return `${S.role=='firma'?'Kostenvoranschlag'+(S.firma?' von '+S.firma:''):'Preisschätzung (Preisblitz)'}
 Kunde: ${S.kunde||'-'}
 Ort: ${S.ort||'-'}
 Leistung: ${SV[S.svc][0]}${S.datum?'\nWunschtermin: '+fmtD(S.datum)+', '+S.zeit:''}
@@ -1087,7 +1087,7 @@ function cvShow(o){cvData=o;const c=okCol(o.f?.c),pk=o.pk;
   <h3 style="margin-top:22px">Angebot annehmen</h3><label for="cvName">Ihr Name</label><input type="text" id="cvName" value="${esc(o.k||'')}" style="max-width:none">
   <label class="ck" style="margin-top:12px"><input type="checkbox" id="cvOk"><span style="text-decoration:none;color:inherit">Ich nehme dieses Angebot an. Der Endpreis wird nach Besichtigung festgelegt.</span></label>
   <div class="acts2">${o.f?.tel?`<a class="btnlink pri" id="cvSend" href="#" target="_blank" rel="noopener" style="min-height:54px;font-size:17px">Annehmen und per WhatsApp bestätigen</a>`:''}${o.f?.mail?`<a class="btnlink" id="cvMail" href="#" style="border:1px solid var(--line);background:var(--card);color:inherit">Per E-Mail antworten</a><p class="hint" style="margin:0">E-Mail: ${esc(o.f.mail)}</p>`:''}${o.f?.tel?`<p class="hint" style="margin:0">Fragen? Telefon: ${esc(o.f.tel)}</p>`:''}</div>
-  <p class="note" style="margin-top:30px">Erstellt mit dem Angebotsrechner · <a href="${LIVE}" target="_blank" rel="noopener">Selbst einen Preis berechnen</a></p>
+  <p class="note" style="margin-top:30px">Erstellt mit Preisblitz · <a href="${LIVE}" target="_blank" rel="noopener">Selbst einen Preis berechnen</a></p>
   <div class="row2" style="margin-top:10px"><button data-ovclose="cv">Schließen</button></div></div>`;cvLinks();ovOpen('cv')}
 function cvLinks(){const o=cvData;if(!o)return;const i=+(document.querySelector('input[name=cvpk]:checked')?.value??-1),pkTxt=o.pk&&i>=0?o.pk[i][0]+' ('+rtxt(o.pk[i][1])+')':rtxt(o.r);if(o.pk&&i>=0)$('cvTot').textContent=rtxt(o.pk[i][1]);
   const txt=`Hallo ${o.f?.n||''}, ich nehme Ihr Angebot ${o.an||''} für ${o.l||''} in ${o.o||''} an. ${o.pk?'Paket: ':'Preisrahmen: '}${pkTxt}.${o.d?' Wunschtermin: '+o.d+'.':''} Name: ${($('cvName')?.value||'').trim()}. Datum: ${new Date().toLocaleDateString('de-DE')}.`;
@@ -1102,7 +1102,7 @@ function fvShow(f){fvData=f;const c=okCol(f.c);
   <div class="acts2"><button class="pri" data-fvgo="1" style="min-height:56px;font-size:18px">Preis jetzt berechnen</button>
   ${f.tel?`<a class="btnlink" style="border:1px solid var(--line);background:var(--card);color:inherit" target="_blank" rel="noopener" href="https://wa.me/${waNum(f.tel)}?text=${encodeURIComponent('Hallo '+(f.n||'')+', ich interessiere mich für ein Angebot.'+(f.ref?' Empfehlungscode: '+f.ref.c:''))}">WhatsApp schreiben</a><p class="hint" style="margin:0">Telefon: ${esc(f.tel)}</p>`:''}
   ${f.rv&&/^https:\/\//.test(f.rv)?`<a class="btnlink" style="border:1px solid var(--line);background:var(--card);color:inherit" target="_blank" rel="noopener" href="${esc(f.rv)}">Google-Bewertungen ansehen</a>`:''}</div>
-  <p class="note" style="margin-top:30px">Erstellt mit dem Angebotsrechner</p><div class="row2"><button data-ovclose="fv">Schließen</button></div></div>`;ovOpen('fv')}
+  <p class="note" style="margin-top:30px">Erstellt mit Preisblitz</p><div class="row2"><button data-ovclose="fv">Schließen</button></div></div>`;ovOpen('fv')}
 function fvGo(){const f=fvData;if(!f)return;S.firmLink={n:f.n,tel:f.tel,mail:f.mail,c:f.c};if(f.ref)S.ref={c:f.ref.c,r:+f.ref.r||0,n:f.ref.n||''};S.role='kunde';if(f.ls?.length&&!f.ls.includes(S.svc))S.svc=f.ls[0];S.step=0;ovClose('fv');all();scrollTo({top:0});toast('Jetzt deinen Preis für '+(f.n||'die Firma')+' berechnen')}
 function flbRender(){const F=S.firmLink,B=$('flb');if(!F||S.role!='kunde'){B.classList.add('hide');return}B.style.background=okCol(F.c);B.classList.remove('hide');
   B.innerHTML=`<div class="wrap"><span style="flex:1">Preisrechner von <b>${esc(F.n||'')}</b>${S.ref?` · Empfehlungscode ${esc(S.ref.c)} aktiv (−${eur(+S.ref.r)})`:''}</span><button data-flbx="1" style="min-height:34px;font-size:13px;background:rgba(0,0,0,.25);color:#fff;border:0">Ohne Firma rechnen</button></div>`}
@@ -1154,7 +1154,7 @@ function backupDl(){const st=JSON.parse(JSON.stringify(S));st.rooms.forEach(r=>d
   const data={app:'angebotsrechner',version:1,erstellt:new Date().toISOString(),stand:st,angebote:lsGet(),anfragen:rqGet()};
   S.lastBackup=new Date().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});persist();bkInfo();
   const d=new Date(),n=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  saveBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'Angebotsrechner-Sicherung-'+n+'.json','Sicherung')}
+  saveBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'Preisblitz-Sicherung-'+n+'.json','Sicherung')}
 function showIntro(i){introI=i;const[img,t,x]=INTRO[i];$('introBody').innerHTML=`<img src="${img}" alt=""><h2>${t}</h2><p class="lead" style="margin:8px auto 0">${x}</p><div class="dots">${INTRO.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</div><div class="row2" style="justify-content:center"><button data-introskip="1">Überspringen</button><button class="pri" data-intronext="1">${i<INTRO.length-1?'Weiter':'Los geht’s'}</button></div>`;$('intro').classList.remove('hide')}
 function closeIntro(){$('intro').classList.add('hide');S.introDone=true;persist()}
 function legalShow(k){const I=IMPRESSUM,miss=!I.name||!I.adresse||!I.email;
@@ -1226,7 +1226,7 @@ const CH=[];
 async function ask(q){
   CH.push({role:'user',content:q});msg('user',q);const el=msg('assistant','…');
   if(!SA){el.textContent='Die KI ist in dieser Ansicht nicht verfügbar. In der fertigen App antwortet hier Claude.';CH.pop();return}
-  const ctx='Du bist der KI-Helfer im Angebotsrechner für Handwerker, Umzugs- und Entrümpelungsfirmen. Antworte kurz, praktisch und auf Deutsch, ohne Überschriften. Aktuelle Kalkulation: '+JSON.stringify(summary());
+  const ctx='Du bist der KI-Helfer in Preisblitz, dem Angebotsrechner für Handwerker, Umzugs- und Entrümpelungsfirmen. Antworte kurz, praktisch und auf Deutsch, ohne Überschriften. Aktuelle Kalkulation: '+JSON.stringify(summary());
   const m=CH.map((x,i)=>i==0?{role:'user',content:ctx+'\n\nFrage: '+x.content}:x);
   try{const r=await SA(m,{cache:false,onText:({text})=>{el.textContent=text;$('log').scrollTop=1e9}});el.textContent=r.text;CH.push({role:'assistant',content:r.text})}
   catch(e){el.textContent=e?.code=='rate_limited'?'Kurz warten, dann nochmal fragen.':'Die KI konnte gerade nicht antworten.';CH.pop()}
@@ -1255,7 +1255,7 @@ async function pdf(){
   if(!okUntil(5))return;
   const J=window.jspdf?.jsPDF;if(!J){toast('PDF-Modul lädt noch, gleich nochmal tippen.');return}
   const u=cur(),land=(LAND.find(x=>x[0]==S.land)||LAND[0])[1],d=new J({unit:'mm',format:'a4'});
-  pdfHead(d,S.role=='firma'?(S.firma||'Ihre Firma'):'Angebotsrechner');
+  pdfHead(d,S.role=='firma'?(S.firma||'Ihre Firma'):'Preisblitz');
   d.setTextColor(17,17,17);d.setFontSize(22);ensureAn();d.text(S.role=='firma'?'Kostenvoranschlag':'Unverbindliche Preisschätzung',18,44);if(S.role=='firma'&&has('nummer')){d.setFontSize(10);d.setTextColor(85,85,85);d.text('Angebot '+S.curAn+' · gültig bis '+gueltig(),192,44,{align:'right'});d.setFontSize(22)}
   d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(85,85,85);
   [['Kunde',S.kunde||'-'],['Ort',S.ort||'-'],['Datum',new Date().toLocaleDateString('de-DE')],['Leistung',SV[S.svc][0]],['Bundesland',land],['Räume',String(S.rooms.length)]].concat(S.datum?[['Wunschtermin',fmtD(S.datum)+', '+S.zeit]]:[]).concat(S.mode=='pk'&&S.pks?[['Paket',S.pks[S.pk].name]]:[]).forEach(([a,b],i)=>d.text(a+': '+b,18+(i%2)*90,54+Math.floor(i/2)*7));
@@ -1377,7 +1377,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.name=='cvpk'||t.id=='cvOk'){cvLinks();return}
   if(t.dataset.fpl){const L=new Set(S.fp.ls||[]);t.checked?L.add(t.dataset.fpl):L.delete(t.dataset.fpl);S.fp={...S.fp,ls:[...L]};persist();return}
   if(t.dataset.zh){const a=lsGet(),x=a.find(y=>y.id==t.dataset.zh);if(x){x.zeit=x.zeit||{h:2,runs:[]};x.zeit.h=+t.value;lsSet(a)}return}
-  if(t.id=='bkIn'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(txt=>{let x;try{x=JSON.parse(txt)}catch(er){}if(!x||x.app!='angebotsrechner'||!x.stand){toast('Das ist keine gültige Sicherung des Angebotsrechners');return}bkPending=x;$('bkAsk').innerHTML=`<div class="lock" style="margin-top:14px"><p style="margin:0 0 6px">Sicherung vom ${esc(new Date(x.erstellt).toLocaleString('de-DE'))} wiederherstellen?</p><p class="hint" style="margin:0 0 10px">Deine aktuellen Daten auf diesem Gerät werden dabei ersetzt.</p><div class="row2" style="justify-content:center"><button id="bkNo">Abbrechen</button><button class="pri" id="bkYes">Ja, wiederherstellen</button></div></div>`});return}
+  if(t.id=='bkIn'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(txt=>{let x;try{x=JSON.parse(txt)}catch(er){}if(!x||x.app!='angebotsrechner'||!x.stand){toast('Das ist keine gültige Sicherung von Preisblitz');return}bkPending=x;$('bkAsk').innerHTML=`<div class="lock" style="margin-top:14px"><p style="margin:0 0 6px">Sicherung vom ${esc(new Date(x.erstellt).toLocaleString('de-DE'))} wiederherstellen?</p><p class="hint" style="margin:0 0 10px">Deine aktuellen Daten auf diesem Gerät werden dabei ersetzt.</p><div class="row2" style="justify-content:center"><button id="bkNo">Abbrechen</button><button class="pri" id="bkYes">Ja, wiederherstellen</button></div></div>`});return}
   if(t.dataset.foto&&t.files.length){const[id,k]=t.dataset.foto.split('|'),files=[...t.files];t.value='';Promise.all(files.map(f=>shrink(f).catch(()=>null))).then(L=>{const a=lsGet(),x=a.find(y=>y.id==id);if(!x)return;x.fotos=x.fotos||{vor:[],nach:[]};x.fotos[k]=(x.fotos[k]||[]).concat(L.filter(Boolean)).slice(0,8);if(lsSet(a)){kRender();toast('Fotos gespeichert')}else toast('Speicher voll: Sicherung herunterladen und alte Fotos löschen')});return}
   if(t.id=='plOn'){S.plOn=t.checked;update();return}
   if(t.id=='pAdr'&&has('anfragen')){rqRender();return}

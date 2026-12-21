@@ -1,8 +1,10 @@
-# Angebotsrechner
+# Preisblitz ⚡
+
+**Preis-Angebot in 30 Sekunden** für Umzug, Entrümpelung und Haushaltsauflösung.
 
 **Preis-Angebote für Umzug, Entrümpelung und Haushaltsauflösung in wenigen Minuten: Raum scannen, Details eindrehen, Angebot als PDF herunterladen.**
 
-Der Angebotsrechner ist ein kostenloses Open-Source-Werkzeug für Handwerker, Umzugs- und Entrümpelungsfirmen und für ihre Kunden. Er läuft komplett im Browser, auf dem Handy und am PC, ohne Installation.
+Preisblitz ist ein kostenloses Open-Source-Werkzeug für Handwerker, Umzugs- und Entrümpelungsfirmen und für ihre Kunden. Es läuft komplett im Browser, auf dem Handy und am PC, ohne Installation.
 
 > Status: **Beta**. Alles ist kostenlos. Alle Daten bleiben im Browser des Nutzers (mit Datensicherung zum Herunterladen). Konten, echte Abos und Kundenanfragen zwischen verschiedenen Geräten kommen mit Version 2.
 
@@ -77,4 +79,9 @@ Die Preise im Rechner sind Beispielwerte und keine Marktpreise. Rechnungsvorlage
 
 ---
 
-*English:* **Angebotsrechner** is an open-source quote calculator for moving, clearance and junk-removal businesses in Germany: room scan with AI, inventory, regional pricing, PDF quotes and invoices, customer list, team calendar and more. Open `index.html` in any browser.
+*English:* **Preisblitz** is an open-source quote calculator for moving, clearance and junk-removal businesses in Germany: room scan with AI, inventory, regional pricing, PDF quotes and invoices, customer list, team calendar and more. Open `index.html` in any browser.
+
+
+## Kontakt
+
+Fragen, Ideen oder Fehler gefunden? Schreib an **preisblitz1@gmail.com** oder öffne ein Issue hier auf GitHub.
