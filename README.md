@@ -71,7 +71,7 @@ Ideen, Fehler und Verbesserungen sind willkommen. Einfach ein **Issue** eröffne
 
 ## Hinweis
 
-Die Preise im Rechner sind Beispielwerte und keine Marktpreise. Rechnungsvorlagen und rechtliche Angaben vor dem echten Einsatz bitte von einer Steuerberatung prüfen lassen.
+Die Standardpreise im Rechner sind Richtwerte, abgeleitet aus üblichen Marktpreisen in Deutschland (Stand Dez. 2026, u. a. Ratgeber von ImmoScout24, Immowelt, meister-job, trustlocal). Sie ersetzen kein verbindliches Angebot; Firmen können eigene Preise hinterlegen. Rechnungsvorlagen und rechtliche Angaben vor dem echten Einsatz bitte von einer Steuerberatung prüfen lassen.
 
 ## Lizenz
 
