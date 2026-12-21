@@ -755,7 +755,7 @@ const matPrice=k=>{const m=MAT.find(x=>x[0]==k);return ownPL()&&S.pl['m_'+k]!=nu
 function matLines(){return MAT.filter(([k])=>(S.mat?.[k]||0)>0).map(([k,t])=>['Material: '+t+' ×'+S.mat[k],S.mat[k]*matPrice(k)])}
 function genRooms(z){const n=z+1,fill=S.svc=='messi'?100:S.svc=='umzug'?60:50,r=[];for(let i=1;i<=z+1;i++)r.push({name:i<=z?(z==1?'Zimmer':'Zimmer '+i):'Küche & Bad',l:i<=z?4.5:4,b:i<=z?3.5:3,h:2.5,fill,inv:{}});return r}
 function quickOver(){const q=S.q||{z:1,e:1,lift:false},z=q.z+1;return{rooms:genRooms(z),w:{...S.w,etage:q.e,kartons:z*10,moebel:z*3},lift:q.lift,mode:'calc',datum:'',mat:{}}}
-const IMPRESSUM={name:'',adresse:'',telefon:'',email:'',ustid:''};
+const IMPRESSUM={name:'Imad Hamdi',adresse:'Landstr. 132, 45968 Gladbeck',telefon:'02043 7007165',email:'Sh24.entr@gmail.com',ustid:''};
 const LSS='angebotsrechner_stand';
 const fill=(v,t)=>v?esc(v):`<span class="fill-in">${t} (bitte ausfüllen)</span>`;
 const INTRO=[['bilder/scan.jpg','Raum scannen','Foto vom Raum machen oder Maße eintippen. Die Inventarliste zählt Sofa, Schrank und Kartons mit.'],['bilder/hero.jpg','Details eindrehen','Kartons, Möbel, Etage und Termin einstellen. Der Preis rechnet live mit, passend zu deinem Bundesland.'],['bilder/angebot.jpg','Angebot raus','PDF herunterladen, per WhatsApp schicken oder direkt unterschreiben lassen. Tipp: Auf dem Handy über „Zum Startbildschirm“ als App speichern.']];
